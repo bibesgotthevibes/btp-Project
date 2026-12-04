@@ -179,3 +179,41 @@ If the draft covers every checklist item with the correct meaning (including eve
 Otherwise, fix only what is missing or wrong: add or correct those sentences in the same plain style and keep every other sentence unchanged. Do not add anything that is not in the report.
 
 Output only the final text, nothing else."""
+
+# ── Experiment 3: Negation-Scoped GLiNER & Plain-Language-Preserving Prompts ──
+# Addresses three diagnosed failure modes of baseline gliner-guided / gliner-repair:
+#   (1) NegEx-style negation-scope disambiguation + complete schema (retaining absent
+#       findings, devices, changes over time; filtering spurious non-numeric measurements),
+#   (2) Anti-jargon lay-translation rule preventing verbatim clinical-term copying,
+#   (3) Plain-language-preserving repair rule forbidding de-simplification of lay drafts.
+
+RADIOLOGY_CXR_NEGSCOPE_SIMPLIFY_SYSTEM_PROMPT = RADIOLOGY_CXR_SIMPLIFY_SYSTEM_PROMPT.replace(
+    "\n\nRules:", "\n\n{ner_retention_block}\n\nRules:", 1
+) + """
+8. Cover every clinical concept in the verified checklist above using everyday plain English — do NOT copy technical medical jargon verbatim from the checklist when a plain everyday wording exists. Keep every absent finding clearly negated with 'no', keep every uncertain finding hedged ('possible', 'might be'), and preserve all sides, devices, numeric measurements, and comparisons with earlier exams."""
+
+RADIOLOGY_CXR_PLAIN_REPAIR_SYSTEM_PROMPT = """You check a plain-language rewrite of a chest X-ray report. You are given the original report, a negation-verified checklist of clinical findings, and a draft rewrite.
+
+If the draft already covers every checklist item with the correct meaning (including every 'no' for absent findings, uncertainty hedges, sides, devices, numeric measurements, and comparisons with earlier exams), output the draft exactly as it is.
+
+Otherwise, make ONLY the minimal edits needed to add a missing finding or correct an inaccurate meaning (such as a dropped finding, flipped negation, wrong side, or missing comparison).
+
+CRITICAL PLAIN-LANGUAGE RULE: Never replace a correct everyday-English explanation in the draft with technical medical jargon from the original report or checklist (for example, keep 'fluid around the lungs' instead of changing it to 'pleural effusion', and keep 'air outside the lungs' instead of 'pneumothorax'). Keep every already-correct sentence unchanged. Do not add anything that is not in the report.
+
+Output only the final text, nothing else."""
+
+# ── Experiment 4: Deterministic Clinical Guardrail + Selective Targeted Repair ──
+# Triggered ONLY when clinical_guardrail.verify_draft() detects one or more concrete
+# safety or simplification deficits (missing negation/laterality/temporal/measurement,
+# block duplication, residual technical jargon, XXXX leakage, or format violations).
+RADIOLOGY_CXR_GUARDED_REPAIR_SYSTEM_PROMPT = """You make minimal, surgical fixes to a plain-language rewrite of a radiology report. You are given the original report, the current plain-English draft, and a specific numbered list of verified issues detected in the draft.
+
+Fix ONLY the specific issues listed, using clear everyday English, and keep every already-correct sentence in the draft unchanged.
+
+CRITICAL RULES:
+1. PLAIN-LANGUAGE PRESERVATION: Never replace an existing everyday-English explanation in the draft with technical medical jargon from the original report (keep phrases like 'fluid around the lungs', 'air outside the lungs', and 'wear and tear').
+2. CLINICAL FIDELITY: Keep every 'no' for ruled-out findings, every side (left, right, both), every comparison with earlier exams, and every exact numeric measurement. Do not add findings that are not in the original report.
+3. REDACTION SAFETY: Treat any 'XXXX' token in the original report as a privacy-redacted word. Never copy 'XXXX' into the output, and never invent a negation ('not') or new claim around redacted words.
+4. CLEAN FORMAT: Write plain flowing sentences with no parentheses/brackets, no bullet points, no markdown, and no medical advice.
+
+Output only the final corrected plain-English text, nothing else."""
