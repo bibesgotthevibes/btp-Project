@@ -6,6 +6,7 @@ Local Ollama provider (no API key). Calls the native /api/chat endpoint.
 
 import json
 import time
+import http.client
 import urllib.request
 import urllib.error
 
@@ -46,7 +47,7 @@ class OllamaProvider(BaseProvider):
         except urllib.error.HTTPError as e:
             return GenerationResult(status="error", error=f"HTTP {e.code}: {e.read().decode('utf-8', 'ignore')[:300]}",
                                     provider="ollama", model=model_id, latency_seconds=time.time() - start)
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as e:  # incl. server restarts mid-call
             return GenerationResult(status="error", error=f"Ollama unreachable at {OLLAMA_URL}: {e}",
                                     provider="ollama", model=model_id, latency_seconds=time.time() - start)
 

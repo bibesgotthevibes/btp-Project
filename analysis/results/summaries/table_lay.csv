@@ -1,0 +1,17 @@
+model,name,where,strategy,n,alignscore,key_finding_recall,rougeL_f1,bertscore_f1,sim_reference,sari,flesch_kincaid_grade_level,flesch_reading_ease,dale_chall,coleman_liau,num_words,compression,jargon_pct,chexbert_f1
+cerebras/gptoss,GPT-OSS 120B,cloud API,zero-shot,30,47.43,51.67,8.48,85.01,45.68,33.15,7.75,75.56,8.66,6.9,43.27,1.01,20.0,62.37
+cerebras/gptoss,GPT-OSS 120B,cloud API,few-shot,30,55.0,39.37,9.13,85.32,46.11,33.52,6.74,78.66,8.56,6.43,43.0,0.98,10.0,58.7
+cerebras/gptoss,GPT-OSS 120B,cloud API,chained,30,51.83,34.29,11.64,86.44,52.59,34.82,4.2,87.2,8.24,5.03,39.63,0.81,6.67,63.04
+cerebras/qwen3.8,Qwen 3.8 27B,cloud API,zero-shot,30,45.15,35.63,9.32,85.61,44.83,33.66,5.75,81.37,8.68,6.11,37.9,0.88,0.0,57.47
+cerebras/qwen3.8,Qwen 3.8 27B,cloud API,few-shot,30,49.65,30.08,11.21,86.3,48.31,34.7,5.15,82.72,8.16,5.53,29.7,0.68,0.0,60.98
+cerebras/qwen3.8,Qwen 3.8 27B,cloud API,chained,30,53.06,30.08,11.33,86.78,51.2,34.89,3.99,87.17,7.94,5.42,31.07,0.66,0.0,68.24
+ollama/medgemma:4b,MedGemma 4B,local,zero-shot,30,43.62,39.05,8.67,85.23,44.57,33.37,3.64,85.08,8.58,5.7,39.07,0.94,20.0,48.42
+ollama/medgemma:4b,MedGemma 4B,local,few-shot,30,52.79,24.92,10.47,86.15,50.18,34.92,4.63,83.13,7.55,5.09,27.73,0.65,3.33,68.29
+ollama/medgemma:4b,MedGemma 4B,local,chained,30,54.04,33.49,12.31,87.03,53.78,35.14,3.15,91.24,7.62,5.56,28.33,0.58,10.0,70.59
+ollama/qwen3:8b,Qwen3 8B,local,chained,30,65.22,29.13,11.35,86.66,47.97,34.49,3.8,87.56,8.58,5.35,32.2,0.67,16.67,61.73
+ollama/qwen3:8b,Qwen3 8B,local,zero-shot,30,49.72,46.19,8.54,85.27,43.71,32.93,4.44,84.58,8.55,5.89,41.83,0.99,0.0,55.17
+ollama/qwen3:8b,Qwen3 8B,local,few-shot,30,57.18,37.38,9.37,85.75,45.57,33.46,4.66,83.79,8.03,5.55,35.8,0.83,3.33,59.77
+ollama/llama3.1:8b,Llama 3.1 8B,local,zero-shot,30,38.63,33.65,6.47,84.61,44.23,33.59,6.18,78.33,8.95,7.26,50.57,1.2,0.0,57.83
+ollama/llama3.1:8b,Llama 3.1 8B,local,few-shot,30,49.79,25.48,9.0,85.98,48.24,34.31,5.43,81.38,8.29,6.41,29.33,0.69,0.0,64.29
+ollama/llama3.1:8b,Llama 3.1 8B,local,chained,30,45.84,23.02,11.25,86.84,53.18,35.37,3.62,90.37,8.03,5.08,21.47,0.45,3.33,68.29
+ground-truth: gold impression,Gold impression (radiologist),ground truth,-,30,50.7,33.89,100.0,100.0,100.0,84.72,17.6,-17.83,14.55,18.24,9.53,0.21,80.0,100.0

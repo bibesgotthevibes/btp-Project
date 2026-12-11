@@ -1,0 +1,21 @@
+task,model,compare,metric,n,diff,p
+clinical,GPT-OSS 120B,few-shot vs zero-shot,rougeL_f1,200,8.91,1.3601561229933909e-11
+clinical,Qwen 3.8 27B,few-shot vs zero-shot,rougeL_f1,200,1.59,0.0028166691282723428
+clinical,Llama 3.1 8B,few-shot vs zero-shot,rougeL_f1,200,12.99,3.4783167563951644e-13
+clinical,MedGemma 4B,few-shot vs zero-shot,rougeL_f1,200,5.76,1.2629131217602199e-05
+clinical,Qwen3 8B,few-shot vs zero-shot,rougeL_f1,200,3.97,9.008821412262406e-05
+lay,GPT-OSS 120B,single prompt (few-shot) vs chained,alignscore,30,3.16,0.3492113798856735
+lay,GPT-OSS 120B,single prompt (few-shot) vs chained,num_words,30,3.37,0.1832806398345027
+lay,GPT-OSS 120B,single prompt (few-shot) vs chained,flesch_kincaid_grade_level,30,2.54,1.597777009010315e-05
+lay,Qwen 3.8 27B,single prompt (few-shot) vs chained,alignscore,30,-3.41,0.4523776866075748
+lay,Qwen 3.8 27B,single prompt (few-shot) vs chained,num_words,30,-1.37,0.6958888584630618
+lay,Qwen 3.8 27B,single prompt (few-shot) vs chained,flesch_kincaid_grade_level,30,1.16,0.0012217561164727295
+lay,Llama 3.1 8B,single prompt (few-shot) vs chained,alignscore,30,3.95,0.42795460671186447
+lay,Llama 3.1 8B,single prompt (few-shot) vs chained,num_words,30,7.87,0.0009915051857882964
+lay,Llama 3.1 8B,single prompt (few-shot) vs chained,flesch_kincaid_grade_level,30,1.81,0.0015917896663799975
+lay,MedGemma 4B,single prompt (few-shot) vs chained,alignscore,30,-1.24,0.8552717231214046
+lay,MedGemma 4B,single prompt (few-shot) vs chained,num_words,30,-0.6,0.8790887448401518
+lay,MedGemma 4B,single prompt (few-shot) vs chained,flesch_kincaid_grade_level,30,1.47,0.010330719212456435
+lay,Qwen3 8B,single prompt (few-shot) vs chained,alignscore,30,-8.03,0.007111456245183945
+lay,Qwen3 8B,single prompt (few-shot) vs chained,num_words,30,3.6,0.13279804888204727
+lay,Qwen3 8B,single prompt (few-shot) vs chained,flesch_kincaid_grade_level,30,0.86,0.03326423839289795

@@ -38,6 +38,12 @@ from .radiology_prompts import (
     RADIOLOGY_CXR_SIMPLIFY_SYSTEM_PROMPT,
     RADIOLOGY_CXR_SIMPLIFY_FEW_SHOT_EXAMPLES,
 )
+from .summary_prompts import (
+    CLINICAL_SUMMARY_SYSTEM_PROMPT,
+    CLINICAL_SUMMARY_FEW_SHOT_EXAMPLES,
+    LAY_SUMMARY_SYSTEM_PROMPT,
+    LAY_SUMMARY_FEW_SHOT_EXAMPLES,
+)
 from .ner_extraction_prompts import build_ner_extraction_messages
 from .json_parser import ner_json_to_retention_block
 
@@ -73,6 +79,17 @@ PROMPT_REGISTRY = {
         "system": RADIOLOGY_CXR_SIMPLIFY_SYSTEM_PROMPT,
         "few_shot": RADIOLOGY_CXR_SIMPLIFY_FEW_SHOT_EXAMPLES,
         "task_label": "rewrite the following chest X-ray report in plain English for the patient",
+    },
+    # Chest X-ray summaries on MIMIC-CXR (run_summaries.py; see summary_prompts.py)
+    ("radiology_cxr", "clinical_summary"): {
+        "system": CLINICAL_SUMMARY_SYSTEM_PROMPT,
+        "few_shot": CLINICAL_SUMMARY_FEW_SHOT_EXAMPLES,
+        "task_label": "write the impression for the following chest X-ray report",
+    },
+    ("radiology_cxr", "lay_summary"): {
+        "system": LAY_SUMMARY_SYSTEM_PROMPT,
+        "few_shot": LAY_SUMMARY_FEW_SHOT_EXAMPLES,
+        "task_label": "write a short plain-English summary of the following chest X-ray report for the patient",
     },
     ("radiology", "summarization"): {
         "system": RADIOLOGY_SUMMARIZE_SYSTEM_PROMPT,

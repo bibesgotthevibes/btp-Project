@@ -71,3 +71,18 @@ YADA/
 
 # Downloaded reference datasets (large; download links in datasets/README.md)
 datasets/lay_reference_datasets/
+
+# MIMIC-CXR report text (PhysioNet terms): fetched by analysis/run_summaries.py, never commit
+datasets/mimic_cxr_summ/
+
+# Per-report results hold MIMIC-CXR report text (findings, impressions, outputs): keep local
+analysis/results/summaries/results.csv
+analysis/results/summaries/results.json
+analysis/results/summaries/radeval_scores.json
+analysis/results/summaries_dev/
+
+# Personal presentation notes (not part of the project)
+docs/SUMMARIES_GUIDE.md
+docs/PRESENTATION_PREP.md
+docs/METRICS_EXPLAINED.md
+docs/BTP_presentation_notes.md

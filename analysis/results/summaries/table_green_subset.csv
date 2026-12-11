@@ -1,0 +1,6 @@
+model,name,n,green,ratescore,green_sig_errors,rougeL_f1,alignscore
+cerebras/gptoss,GPT-OSS 120B,50,56.18,53.52,1.82,38.48,53.77
+cerebras/qwen3.8,Qwen 3.8 27B,50,57.8,59.3,1.42,42.16,58.58
+ollama/medgemma:4b,MedGemma 4B,50,59.77,57.96,1.58,48.71,64.38
+ollama/qwen3:8b,Qwen3 8B,50,54.75,56.93,1.78,40.57,68.03
+ollama/llama3.1:8b,Llama 3.1 8B,50,57.0,54.85,1.38,44.92,54.12
